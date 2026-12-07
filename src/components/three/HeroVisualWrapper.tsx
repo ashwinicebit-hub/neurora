@@ -12,10 +12,8 @@ const HeroScene = dynamic(() => import("./HeroScene"), {
 function subscribeMedia(callback: () => void) {
   const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
   mql.addEventListener("change", callback);
-  window.addEventListener("resize", callback);
   return () => {
     mql.removeEventListener("change", callback);
-    window.removeEventListener("resize", callback);
   };
 }
 
@@ -23,11 +21,10 @@ function getShouldRender3D(): boolean {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-  const isDesktop = window.innerWidth >= 768;
   const hasEnoughCores =
     typeof navigator.hardwareConcurrency !== "number" ||
     navigator.hardwareConcurrency > 2;
-  return !reducedMotion && isDesktop && hasEnoughCores;
+  return !reducedMotion && hasEnoughCores;
 }
 
 export function HeroVisualWrapper() {

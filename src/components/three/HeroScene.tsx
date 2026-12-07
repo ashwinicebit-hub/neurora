@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
 interface NeuralSculptureProps {
@@ -147,11 +148,19 @@ export default function HeroScene({ isVisible }: HeroSceneProps) {
         <directionalLight position={[4, 5, 4]} intensity={1.8} color="#FFE4B5" />
         <directionalLight position={[-4, -3, 2]} intensity={0.9} color="#F26A38" />
         <NeuralSculpture pointerRef={pointerRef} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          enableDamping
+          dampingFactor={0.06}
+          rotateSpeed={0.8}
+        />
       </Canvas>
 
       <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#77736C]">
         <span>NEURORA // NEURAL CORE</span>
-        <span>MOVE CURSOR TO ORBIT</span>
+        <span className="hidden sm:inline">DRAG OR HOVER TO ORBIT</span>
+        <span className="sm:hidden">DRAG TO ORBIT</span>
       </div>
     </div>
   );

@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #F8F6F1;
+  --bg-secondary: #EFECE5;
+  --bg-dark: #1C1B19;
+  --bg-card: #FFFFFF;
+  --text-primary: #191919;
+  --text-secondary: #77736C;
+  --accent-orange: #F26A38;
+  --accent-orange-hover: #DC5726;
+  --accent-yellow: #E6B85C;
+  --border-warm: #E2DDD3;
+  --border-dark: #2E2C28;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-card: var(--bg-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-orange-hover: var(--accent-orange-hover);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-border-warm: var(--border-warm);
+  --color-border-dark: var(--border-dark);
+
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom selection color — strictly warm orange & charcoal, zero blue */
+::selection {
+  background-color: #F26A38;
+  color: #FFFFFF;
+}
+
+/* Accessible focus ring — warm orange instead of default browser blue */
+:focus-visible {
+  outline: 2px solid #F26A38;
+  outline-offset: 3px;
+}
+
+/* Subtle editorial grid texture utility */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(25, 25, 25, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 25, 25, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(248, 246, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 246, 241, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
